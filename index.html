@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --accent-read: #38bdf8; /* Blue */
+            --accent-download: #10b981; /* Green */
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        .ebook-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ebook-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(12px);
+        }
+
+        .ebook-item:hover {
+            transform: scale(1.01);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .ebook-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            flex-grow: 1;
+            text-transform: capitalize;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Read Button Styles */
+        .read-btn {
+            background: transparent;
+            color: var(--accent-read);
+            border: 1px solid var(--accent-read);
+        }
+
+        .read-btn:hover {
+            background: var(--accent-read);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Download Button Styles */
+        .download-btn {
+            background: var(--accent-download);
+            color: #fff;
+            border: 1px solid var(--accent-download);
+        }
+
+        .download-btn:hover {
+            background: #059669;
+            border-color: #059669;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .ebook-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .button-group {
+                width: 100%;
+            }
+            .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Available Files</h1>
+        <p class="subtitle"></p>
+    </header>
+
+    <div class="ebook-list" id="library">
+        </div>
+
+    <footer style="margin-top: 60px; text-align: center; color: var(--text-dim); font-size: 0.8rem;">
+        &copy; 2026
+    </footer>
+</div>
+
+<script>
+    const books = [
+        "njan-marykutty.pdf",
+        "pretham.pdf",
+        "ramante-edanthottam.pdf",
+        "sususudhi.pdf",
+        "varsham.pdf"
+    ];
+
+    const listContainer = document.getElementById('library');
+
+    books.forEach(book => {
+        // Clean display name: remove extension, replace dashes/underscores with spaces
+        const displayName = book.replace('.pdf', '').replace(/[-_]/g, ' ');
+        
+        const item = document.createElement('div');
+        item.className = 'ebook-item';
+        item.innerHTML = `
+            <span class="ebook-name">${displayName}</span>
+            <div class="button-group">
+                <a href="${book}" target="_blank" class="btn read-btn">Read</a>
+                <a href="${book}" download class="btn download-btn">Download</a>
+            </div>
+        `;
+        listContainer.appendChild(item);
+    });
+</script>
+
+</body>
+</html>
